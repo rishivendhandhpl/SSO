@@ -1,0 +1,135 @@
+/* ===== Page + background ===== */
+.activation-page {
+  position: relative;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #1E293B;
+}
+
+.background-blur {
+  position: absolute;
+  inset: 0;
+  background: url("../assets/Login_sso.png") center center no-repeat;
+  background-size: cover; /* keep aspect ratio */
+    filter: blur(12px);
+
+  z-index: 0;
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(17, 24, 39, 0.6);
+  z-index: 1;
+}
+
+/* ===== Modal ===== */
+.modal {
+  position: relative;
+  z-index: 2;
+  width: 500px;
+  max-width: calc(100vw - 48px);
+  min-height: 360px;
+  background: #fff;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  /* justify-content: center; */
+  align-items: center;
+}
+
+.modal-title {
+    margin-top: 16px;
+  /* margin: 10px 0 4px; */
+  font-size: 28px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.modal-message {
+  color: #4d4d4d;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  font-size: 16px;
+  margin-top: 16px;
+  margin-bottom: 16px;
+}
+
+.button-A {
+  margin-top: 43px;
+  width: 256px;
+  height: 40px;
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.button-A:hover { filter: brightness(1.05); }
+
+/* close "x" button top-right */
+.modal-close {
+  position: absolute;
+  right: 12px;
+  top: 10px;
+  border: none;
+  background: transparent;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  color: #9ca3af;
+}
+.modal-close:hover { color: #6b7280; }
+
+
+
+/* ===== Success animation ===== */
+.success-check {
+  display: block;
+  margin: 26px auto 2px;
+}
+.success-check__circle,
+.success-check__check {
+  stroke: #10b981;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.success-check__circle {
+  stroke-width: 3;
+  stroke-dasharray: 166;
+  stroke-dashoffset: 166;
+  animation: draw 600ms ease-in-out forwards;
+}
+.success-check__check {
+  stroke-width: 4;
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: draw 400ms ease-in-out 600ms forwards;
+}
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+/* ===== Warning + Eclipse overlap ===== */
+.icon-A.warning {
+    margin-top: 71px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.icon-A.warning .eclipse {
+  position: absolute;
+  z-index: 0;
+}
+.icon-A.warning .warning-icon {
+  position: relative;
+  z-index: 1;
+  animation: warning-pop 300ms ease-out;
+}
+@keyframes warning-pop {
+  from { transform: scale(0.8); opacity: 0.8; }
+  to   { transform: scale(1); opacity: 1; }
+}
