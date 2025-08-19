@@ -78,8 +78,8 @@ api.interceptors.response.use(
       isRefreshing = true;
 
       try {
-        const { data } = await axios.get(
-          `${import.meta.env.VITE_API_BASE_URL}/refresh-token`,
+        const { data } = await axios.post(
+          `${import.meta.env.VITE_API_BASE_URL}/refresh-token`, {},
           { withCredentials: true }
         );
 
@@ -111,6 +111,11 @@ export const setAuthToken = (token) => {
     localStorage.removeItem("accessToken");
     delete api.defaults.headers.common["Authorization"];
   }
+};
+
+export const clearAuthToken = () => {
+  localStorage.removeItem("accessToken");
+  delete api.defaults.headers.common["Authorization"];
 };
 
 // Helper to dynamically update base URL

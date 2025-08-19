@@ -21,6 +21,7 @@ import { useState } from "react";
 import { GoogleIcon } from "../assets/icons";
 import { useNavigate } from "react-router-dom";
 import authService from "../services/authServices";
+import { setAuthToken } from "../services/api";
 
 const Login = () => {
   const [formData, setFormData] = useState({
@@ -93,8 +94,7 @@ const Login = () => {
       try {
         const res = await authService.login(payload);
         if (res.status === 200) {
-          localStorage.setItem("accessToken", res.data.accessToken);
-          localStorage.setItem("refreshToken", res.data.refreshToken);
+          setAuthToken(res.data.accessToken);
           navigate("/dashboard");
         }
       } catch (err) {

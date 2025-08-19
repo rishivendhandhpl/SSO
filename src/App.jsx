@@ -7,6 +7,7 @@ import TemporaryDrawer from './components/sidebar'
 import TitleBar from './components/titlebar'
 import Dashboard from './pages/dashboard'
 import Activate from './pages/activate'
+import ProfilePage from './pages/profilePage'
 
 function App() {
 
@@ -17,6 +18,7 @@ function App() {
       <Route path='/' element={<Login/>}></Route>
       <Route path='/dashboard' element={<Dashboard/>}></Route>
       <Route path='/activate' element={<Activate/>}></Route>
+      <Route path='/MyProfile' element={<ProfilePage/>}></Route>
     </Routes>
     </>
   )

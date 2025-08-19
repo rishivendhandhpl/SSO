@@ -66,29 +66,26 @@ export default function Activate() {
             <button className="button-A" onClick={goLogin}>
               Go to Login
             </button>
-            
           </>
         )}
 
-{status === "error" && (
-  <>
-    <div className="icon-A warning">
-      <div className="eclipse">
-        <Eclipse fill="#FEF9C3" size={80} />
-      </div>
-      <div className="warning-icon">
-        <Warning />
-      </div>
-    </div>
-    <h2 className="modal-title">Activation Failed!</h2>
-    <p className="modal-message">{message}</p>
-    <button className="button-A" onClick={goLogin}>
-      Go to Login
-    </button>
-  </>
-)}
-
-
+        {status === "error" && (
+          <>
+            <div className="icon-A warning">
+              <div className="eclipse">
+                <Eclipse fill="#FEF9C3" size={80} />
+              </div>
+              <div className="warning-icon">
+                <Warning />
+              </div>
+            </div>
+            <h2 className="modal-title">Activation Failed!</h2>
+            <p className="modal-message">{message}</p>
+            <button className="button-A" onClick={goLogin}>
+              Go to Login
+            </button>
+          </>
+        )}
       </div>
     </div>
   );

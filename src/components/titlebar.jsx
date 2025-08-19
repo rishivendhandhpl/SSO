@@ -52,7 +52,7 @@ const TitleBar = () => {
             alignItems: "center",
             width: "232px",
             height: "56px",
-            gap: 3.5,
+            gap: 2,
             p: 0,
             borderRadius: 2,
             "&:hover": {
@@ -78,7 +78,7 @@ const TitleBar = () => {
           open={open}
           onClose={handleClose}
           PaperProps={{
-            sx: { minWidth: 225, borderRadius: 2, overflow: "hidden" },
+            sx: { minWidth: 220, borderRadius: 2, overflow: "hidden" },
           }}
           transformOrigin={{ horizontal: "right", vertical: "top" }}
           anchorOrigin={{ horizontal: "right", vertical: "bottom" }}

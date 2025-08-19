@@ -17,11 +17,13 @@ import logo from "../assets/logo.png";
 import nps_sso1 from "../assets/nps_sso1.png";
 import csat_sso from "../assets/csat_sso.png";
 import billing_sso from "../assets/billing_sso.png";
+import useLogout from "./logout";
 
 const drawerWidth = 240;
 
 export default function Sidebar() {
   const navigate = useNavigate();
+    const logout = useLogout();
 
   const menuItems = [
     { text: "Home", icon: <HomeIcon />, path: "/dashboard" },
@@ -135,7 +137,7 @@ export default function Sidebar() {
                 }}
               >
                 <ListItemIcon sx={{ color: "#fff" }}>{item.icon}</ListItemIcon>
-                <ListItemText primary={item.text} />
+                <ListItemText sx={{marginLeft:-1, marginBottom:'8px'}} primary={item.text} />
               </ListItemButton>
             </ListItem>
           ))}
@@ -147,7 +149,7 @@ export default function Sidebar() {
         <Divider sx={{ backgroundColor: "#505050" }} />
         <List>
           <ListItem disablePadding>
-            <ListItemButton onClick={() => navigate("/logout")}>
+            <ListItemButton onClick={logout}>
               <ListItemIcon sx={{ color: "#fff" }}>
                 <LogoutIcon />
               </ListItemIcon>

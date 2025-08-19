@@ -22,6 +22,7 @@ import { useState, useRef } from "react";
 import { GoogleIcon } from "../assets/icons";
 import CaptchaForm from "../components/ReCaptcha";
 import { useNavigate } from "react-router-dom";
+import { setAuthToken } from "../services/api";
 
 const Signup = () => {
   const [formData, setFormData] = useState({
@@ -141,7 +142,14 @@ const Signup = () => {
       try {
         const response = await authService.signup(payload);
         if (response.status === 200) {
+              const { accessToken } = response.data;
+                  if (accessToken) {
+      setAuthToken(accessToken); // store in localStorage + axios defaults
+    }
           navigate("/dashboard");
+          if (captchaRef.current) captchaRef.current.reset();
+setCaptchaValue("");
+
         }
         console.log("signed up", response.data);
       } catch (error) {
