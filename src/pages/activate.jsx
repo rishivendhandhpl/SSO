@@ -2,9 +2,8 @@ import { useEffect, useState } from "react";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import authService from "../services/authServices";
 import "../css/activate.css";
-import { Eclipse, Warning } from "../assets/icons"; // keep yours
+import { Eclipse, Warning } from "../assets/icons";
 import SuccessCheck from "../components/successCheck";
-
 export default function Activate() {
   const [status, setStatus] = useState("loading"); // 'loading' | 'success' | 'error'
   const [message, setMessage] = useState("");
@@ -58,8 +57,8 @@ export default function Activate() {
 
         {status === "success" && (
           <>
-            <div className="icon-A success">
-              <SuccessCheck />
+            <div>
+              <SuccessCheck size={70} />
             </div>
             <h2 className="modal-title">Success!</h2>
             <p className="modal-message">{message}</p>

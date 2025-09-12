@@ -43,11 +43,16 @@
 }
 
 .modal-title {
-    margin-top: 16px;
+    margin-top: 12px;
   /* margin: 10px 0 4px; */
   font-size: 28px;
   font-weight: 700;
   color: #111827;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  align-content: center;
+  letter-spacing: "1.08px";
 }
 
 .modal-message {
@@ -59,8 +64,8 @@
 }
 
 .button-A {
-  margin-top: 43px;
-  width: 256px;
+  margin-top: 30px;
+  width: 308px;
   height: 40px;
   background: #2563eb;
   color: #fff;
@@ -88,29 +93,61 @@
 
 
 /* ===== Success animation ===== */
-.success-check {
-  display: block;
-  margin: 26px auto 2px;
+.success-checkmark {
+      margin-top: 55px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
-.success-check__circle,
-.success-check__check {
-  stroke: #10b981;
+
+.checkmark-circle {
+  stroke: #0D9488;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 176;      /* circumference ~ 2πr */
+  stroke-dashoffset: 176;
+  animation: circleDraw 0.6s ease-in-out forwards;
+}
+
+.checkmark-check {
+  stroke: #0D9488;
+  stroke-width: 4;
   stroke-linecap: round;
   stroke-linejoin: round;
-}
-.success-check__circle {
-  stroke-width: 3;
-  stroke-dasharray: 166;
-  stroke-dashoffset: 166;
-  animation: draw 600ms ease-in-out forwards;
-}
-.success-check__check {
-  stroke-width: 4;
-  stroke-dasharray: 48;
+  stroke-dasharray: 48;       /* path length */
   stroke-dashoffset: 48;
-  animation: draw 400ms ease-in-out 600ms forwards;
+  animation: checkDraw 0.5s ease-in-out forwards;
+  animation-delay: 0.6s;      /* starts after circle */
+}
+
+@keyframes circleDraw {
+  from {
+    stroke-dashoffset: 157;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes checkDraw {
+  from {
+    stroke-dashoffset: 34;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 @keyframes draw { to { stroke-dashoffset: 0; } }
+
+.success-checkmark svg {
+  animation: scalePop 0.3s ease-out 1.6s forwards; /* after check completes */
+}
+@keyframes scalePop {
+  from { transform: scale(1); }
+  50%  { transform: scale(1.1); }
+  to   { transform: scale(1); }
+}
 
 /* ===== Warning + Eclipse overlap ===== */
 .icon-A.warning {

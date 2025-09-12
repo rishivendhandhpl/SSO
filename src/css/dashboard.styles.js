@@ -1,3 +1,7 @@
+import { Height, Padding } from "@mui/icons-material";
+import { Box, minor } from "@mui/material";
+import { hover } from "framer-motion";
+
 const styles = {
   mainContainer: {
     ml: { xs: 0, md: "240px" },
@@ -13,36 +17,55 @@ const styles = {
     mb: { xs: "16px", md: "32px" },
   },
 
+  cardsWrapper: {
+    display: "flex",
+    flexWrap: "wrap",
+    gap: "34px",
+      "@media (maxWidth: 768px)": {
+    flexDirection: "column",
+    gap: "12px",
+  },
+    
+  },
+
   cardsContainer: {
     display: "flex",
     justifyContent: { xs: "center", sm: "flex-start" },
-    gap: { xs: "16px", md: "34px" },
+    gap: { xs: "16px", md: "34px"},
     flexWrap: "wrap",
   },
 
   card: {
-    width: { xs: "100%", sm: "300px", md: "356px" },
-    height: "auto",
+    width: { xs: "100%", sm: "300px", md: "314px" },
     backgroundColor: "#FFFFFF",
     boxShadow: "0px 4px 8px rgba(0, 0, 0, 0.12)",
     borderRadius: "8px",
     display: "flex",
     flexDirection: "column",
-    justifyContent: "space-between",
     p: "24px",
     overflow: "hidden",
+    height: "auto",
+    justifyContent: "space-between",
+
+    // alignItems: "center",
+    transition: "box-shadow 0.3s ease",
+    "&:hover": {
+      boxShadow: "0px 12px 18px rgba(0, 0, 0, 0.2)",
+    },
   },
+
 
   cardContent: {
     display: "flex",
     flexDirection: "column",
-    justifyContent: "space-between",
+    padding: "0px",
   },
 
   cardTitleRow: {
     display: "flex",
     justifyContent: "space-between",
     alignItems: "center",
+    width: "100%",
   },
 
   cardTitle: {
@@ -52,6 +75,7 @@ const styles = {
     whiteSpace: "nowrap",
     overflow: "hidden",
     textOverflow: "ellipsis",
+    justifyContent: "center",
   },
 
   cardSubtitle: {
@@ -67,24 +91,38 @@ const styles = {
     flexDirection: "column",
     alignItems: "center",
     mb: "16px",
+    justifyContent: "center",
+  },
+
+  cardBody: {
+    width: "268px",
+    height: "auto",
+    borderRadius: "6px",
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+    justifyContent: "space-between",
+    padding: "20px",
+    
   },
 
   premiumIconBox: {
-    width: "48px",
-    height: "48px",
+    width: "64px",
+    height: "64px",
     borderRadius: "50%",
-    backgroundColor: "#F5F7FB",
+    backgroundColor: "#E5ECFD",
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
-    mb: "16px",
+    fontWeight: 600,
+    marginBottom: "16px",
   },
 
-  premiumText: {
-    fontSize: "16px",
-    fontWeight: 500,
-    color: "#6B6B6B",
-    mb: "32px",
+    topText: {
+    mb: 2,
+    fontSize: "22px",
+    letterSpacing: "0.72px",
+    fontWeight: 400,
   },
 
   cardButton: {
@@ -93,7 +131,10 @@ const styles = {
     textTransform: "none",
     fontSize: "14px",
     fontWeight: 500,
-    mb: "8px",
+    mt: "16px",
+    backgroundColor: "#2563EB",
+    color: "#FFFFFF",
+    border: "none",
   },
 };
 

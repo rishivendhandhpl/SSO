@@ -53,7 +53,10 @@ api.interceptors.response.use(
     const originalRequest = error.config;
 
     // If unauthorized and it's not a retry yet
-    if (error.response?.status === 401 && !originalRequest._retry) {
+    if (
+      (error.response?.status === 401 || error.response?.status === 403) &&
+      !originalRequest._retry
+    ) {
       const isPublic = publicRoutes.some((route) =>
         originalRequest.url?.includes(route)
       );
@@ -79,7 +82,8 @@ api.interceptors.response.use(
 
       try {
         const { data } = await axios.post(
-          `${import.meta.env.VITE_API_BASE_URL}/refresh-token`, {},
+          `${import.meta.env.VITE_API_BASE_URL}/refresh-token`,
+          {},
           { withCredentials: true }
         );
 
@@ -91,7 +95,7 @@ api.interceptors.response.use(
       } catch (err) {
         processQueue(err, null);
         localStorage.removeItem("accessToken");
-        window.location.href = "/login"; // Redirect to login
+        window.location.href = "/"; // Redirect to login
         return Promise.reject(err);
       } finally {
         isRefreshing = false;

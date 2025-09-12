@@ -22,7 +22,6 @@ import { useState, useRef } from "react";
 import { GoogleIcon } from "../assets/icons";
 import CaptchaForm from "../components/ReCaptcha";
 import { useNavigate } from "react-router-dom";
-import { setAuthToken } from "../services/api";
 
 const Signup = () => {
   const [formData, setFormData] = useState({
@@ -141,16 +140,19 @@ const Signup = () => {
 
       try {
         const response = await authService.signup(payload);
-        if (response.status === 200) {
-              const { accessToken } = response.data;
-                  if (accessToken) {
-      setAuthToken(accessToken); // store in localStorage + axios defaults
-    }
-          navigate("/dashboard");
+        if (response.status === 201) {
+          // Signup success but account not active yet
+          setErrors((prev) => ({
+            ...prev,
+            form: "Signup successful, Please check your Mail",
+            formColor: "green", // custom flag for styling
+          }));
           if (captchaRef.current) captchaRef.current.reset();
-setCaptchaValue("");
-
+          setCaptchaValue("");
         }
+        setTimeout(() => {
+          navigate("/");
+        }, 3000);
         console.log("signed up", response.data);
       } catch (error) {
         console.log("Signup error:", error.response?.data || error.message);
@@ -328,7 +330,7 @@ setCaptchaValue("");
           {errors.form && (
             <Typography
               sx={{
-                color: "red",
+                color: errors.formColor || "red",
                 fontSize: "14px",
                 marginBottom: "8px",
                 textAlign: "center",
@@ -373,7 +375,7 @@ setCaptchaValue("");
                 handleSignupwithGoogle();
               }}
             >
-              Sign in with Google
+              Sign up with Google
             </Button>
           </Box>
         </Box>

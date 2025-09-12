@@ -1,792 +1,259 @@
-// // // import { Box, Typography, Card, CardContent, Button } from "@mui/material";
-// // // import Layout from "../components/layout";
-// // // import { LockIcon } from "../assets/icons";
-// // // import styles from "../css/dashboard.styles";
-
-// // // const Dashboard = () => {
-// // //   const cards = [
-// // //     {
-// // //       title: "Net Promoter Score (NPS)",
-// // //       subtitle: "Measure Customer Loyalty and Satisfaction",
-// // //       premium: true,
-// // //       buttonText: "Activate Free Trial",
-// // //       buttonVariant: "contained",
-// // //       buttonColor: "#1976d2",
-// // //     },
-// // //     {
-// // //       title: "Customer Satisfaction (CSAT)",
-// // //       subtitle: "Measure Customer Loyalty and Satisfaction",
-// // //       premium: true,
-// // //       buttonText: "Coming Soon",
-// // //       buttonVariant: "contained",
-// // //       buttonColor: "#BDBDBD",
-// // //     },
-// // //     {
-// // //       title: "Customer Effort Score (CES)",
-// // //       subtitle: "Measure Customer Loyalty and Satisfaction",
-// // //       premium: true,
-// // //       buttonText: "Coming Soon",
-// // //       buttonVariant: "contained",
-// // //       buttonColor: "#BDBDBD",
-// // //     },
-// // //   ];
-
-// // //   return (
-// // //     <>
-// // //       <Layout />
-// // //       <Box sx={styles.mainContainer}>
-// // //         <Typography sx={styles.heading}>
-// // //           What do you want to measure today?
-// // //         </Typography>
-
-// // //         <Box sx={styles.cardsContainer}>
-// // //           {cards.map((card, idx) => (
-// // //             <Card key={idx} sx={styles.card}>
-// // //               <CardContent sx={styles.cardContent}>
-// // //                 {/* Title */}
-// // //                 <Box sx={styles.cardTitleRow}>
-// // //                   <Typography sx={styles.cardTitle}>{card.title}</Typography>
-// // //                   <LockIcon size={16} />
-// // //                 </Box>
-
-// // //                 {/* Subtitle */}
-// // //                 <Typography sx={styles.cardSubtitle}>
-// // //                   {card.subtitle}
-// // //                 </Typography>
-
-// // //                 {/* Premium Icon */}
-// // //                 {card.premium && (
-// // //                   <Box sx={styles.premiumContainer}>
-// // //                     <Box sx={styles.premiumIconBox}>
-// // //                       <LockIcon size={32} style={{ fill: "#6B6B6B" }} />
-// // //                     </Box>
-// // //                     <Typography sx={styles.premiumText}>Premium</Typography>
-// // //                   </Box>
-// // //                 )}
-// // //               </CardContent>
-
-// // //               {/* Button */}
-// // //               <Button
-// // //                 fullWidth
-// // //                 variant="contained"
-// // //                 disabled={card.buttonColor === "#BDBDBD"}
-// // //                 sx={{
-// // //                   ...styles.cardButton,
-// // //                   backgroundColor: card.buttonColor,
-// // //                   "&:hover": {
-// // //                     backgroundColor:
-// // //                       card.buttonColor === "#BDBDBD" ? "#BDBDBD" : "#1565c0",
-// // //                   },
-// // //                 }}
-// // //               >
-// // //                 {card.buttonText}
-// // //               </Button>
-// // //             </Card>
-// // //           ))}
-// // //         </Box>
-// // //       </Box>
-// // //     </>
-// // //   );
-// // // };
-
-// // // export default Dashboard;
-
-// // import { Box, Typography, Card, CardContent, Button } from "@mui/material";
-// // import Layout from "../components/layout";
-// // import { LockIcon } from "../assets/icons";
-// // import styles from "../css/dashboard.styles";
-// // import { motion, AnimatePresence } from "framer-motion";
-
-// // const containerVariants = {
-// //   hidden: { opacity: 0 },
-// //   show: {
-// //     opacity: 1,
-// //     transition: {
-// //       staggerChildren: 0.15, // delay each card by 0.15s
-// //     },
-// //   },
-// // };
-
-// // const cardVariants = {
-// //   hidden: { opacity: 0, scale: 0.9, y: 20 },
-// //   show: { opacity: 1, scale: 1, y: 0, transition: { duration: 0.3, ease: "easeOut" } },
-// //   exit: { opacity: 0, scale: 0.9, y: 20 },
-// // };
-
-// // const Dashboard = () => {
-// //   const cards = [
-// //     {
-// //       title: "Net Promoter Score (NPS)",
-// //       subtitle: "Measure Customer Loyalty and Satisfaction",
-// //       premium: true,
-// //       buttonText: "Activate Free Trial",
-// //       buttonVariant: "contained",
-// //       buttonColor: "#1976d2",
-// //     },
-// //     {
-// //       title: "Customer Satisfaction (CSAT)",
-// //       subtitle: "Measure Customer Loyalty and Satisfaction",
-// //       premium: true,
-// //       buttonText: "Coming Soon",
-// //       buttonVariant: "contained",
-// //       buttonColor: "#BDBDBD",
-// //     },
-// //     {
-// //       title: "Customer Effort Score (CES)",
-// //       subtitle: "Measure Customer Loyalty and Satisfaction",
-// //       premium: true,
-// //       buttonText: "Coming Soon",
-// //       buttonVariant: "contained",
-// //       buttonColor: "#BDBDBD",
-// //     },
-// //   ];
-
-// //   return (
-// //     <>
-// //       <Layout />
-// //       <Box sx={styles.mainContainer}>
-// //         <Typography sx={styles.heading}>
-// //           What do you want to measure today?
-// //         </Typography>
-
-// //         <motion.div
-// //           variants={containerVariants}
-// //           initial="hidden"
-// //           animate="show"
-// //           exit="hidden"
-// //           style={{ display: "flex", flexWrap: "wrap", gap: "34px", justifyContent: "inherit" }}
-// //         >
-// //           <AnimatePresence>
-// //             {cards.map((card) => (
-// //               <motion.div
-// //                 key={card.title}
-// //                 variants={cardVariants}
-// //                 layout
-// //                 style={{ display: "flex" }}
-// //               >
-// //                 <Card sx={styles.card}>
-// //                   <CardContent sx={styles.cardContent}>
-// //                     {/* Title */}
-// //                     <Box sx={styles.cardTitleRow}>
-// //                       <Typography sx={styles.cardTitle}>{card.title}</Typography>
-// //                       <LockIcon size={16} />
-// //                     </Box>
-
-// //                     {/* Subtitle */}
-// //                     <Typography sx={styles.cardSubtitle}>
-// //                       {card.subtitle}
-// //                     </Typography>
-
-// //                     {/* Premium Icon */}
-// //                     {card.premium && (
-// //                       <Box sx={styles.premiumContainer}>
-// //                         <Box sx={styles.premiumIconBox}>
-// //                           <LockIcon size={32} style={{ fill: "#6B6B6B" }} />
-// //                         </Box>
-// //                         <Typography sx={styles.premiumText}>Premium</Typography>
-// //                       </Box>
-// //                     )}
-// //                   </CardContent>
-
-// //                   {/* Button */}
-// //                   <Button
-// //                     fullWidth
-// //                     variant="contained"
-// //                     disabled={card.buttonColor === "#BDBDBD"}
-// //                     sx={{
-// //                       ...styles.cardButton,
-// //                       backgroundColor: card.buttonColor,
-// //                       "&:hover": {
-// //                         backgroundColor:
-// //                           card.buttonColor === "#BDBDBD"
-// //                             ? "#BDBDBD"
-// //                             : "#1565c0",
-// //                       },
-// //                     }}
-// //                   >
-// //                     {card.buttonText}
-// //                   </Button>
-// //                 </Card>
-// //               </motion.div>
-// //             ))}
-// //           </AnimatePresence>
-// //         </motion.div>
-// //       </Box>
-// //     </>
-// //   );
-// // };
-
-// // export default Dashboard;
-
-//                                                  // added hover
-
-// import { Box, Typography, Card, CardContent, Button } from "@mui/material";
-// import Layout from "../components/layout";
-// import { LockIcon } from "../assets/icons";
-// import styles from "../css/dashboard.styles";
-// import { motion, AnimatePresence } from "framer-motion";
-
-// const containerVariants = {
-//   hidden: { opacity: 0 },
-//   show: {
-//     opacity: 1,
-//     transition: {
-//       staggerChildren: 0.15, // delay each card by 0.15s
-//     },
-//   },
-// };
-
-// const cardVariants = {
-//   hidden: { opacity: 0, scale: 0.9, y: 20 },
-//   show: {
-//     opacity: 1,
-//     scale: 1,
-//     y: 0,
-//     transition: { duration: 0.3, ease: "easeOut" },
-//   },
-//   exit: { opacity: 0, scale: 0.9, y: 20 },
-// };
-
-// const Dashboard = () => {
-//   const cards = [
-//     {
-//       title: "Net Promoter Score (NPS)",
-//       subtitle: "Measure Customer Loyalty and Satisfaction",
-//       premium: true,
-//       buttonText: "Activate Free Trial",
-//       buttonVariant: "contained",
-//       buttonColor: "#1976d2",
-//     },
-//     {
-//       title: "Customer Satisfaction (CSAT)",
-//       subtitle: "Measure Customer Loyalty and Satisfaction",
-//       premium: true,
-//       buttonText: "Coming Soon",
-//       buttonVariant: "contained",
-//       buttonColor: "#BDBDBD",
-//     },
-//     {
-//       title: "Customer Effort Score (CES)",
-//       subtitle: "Measure Customer Loyalty and Satisfaction",
-//       premium: true,
-//       buttonText: "Coming Soon",
-//       buttonVariant: "contained",
-//       buttonColor: "#BDBDBD",
-//     },
-//   ];
-
-//   return (
-//     <>
-//       <Layout />
-//       <Box sx={styles.mainContainer}>
-//         <Typography sx={styles.heading}>
-//           What do you want to measure today?
-//         </Typography>
-
-//         <motion.div
-//           variants={containerVariants}
-//           initial="hidden"
-//           animate="show"
-//           exit="hidden"
-//           style={{
-//             display: "flex",
-//             flexWrap: "wrap",
-//             gap: "34px",
-//             justifyContent: "inherit",
-//           }}
-//         >
-//           <AnimatePresence>
-//             {cards.map((card) => (
-//               <motion.div
-//                 key={card.title}
-//                 variants={cardVariants}
-//                 layout
-//                 whileHover={{
-//                   scale: 1.03,
-//                   boxShadow: "0px 6px 16px rgba(0, 0, 0, 0.2)",
-//                   transition: { duration: 0.2 },
-//                 }}
-//                 style={{ display: "flex" }}
-//               >
-//                 <Card sx={styles.card}>
-//                   <CardContent sx={styles.cardContent}>
-//                     {/* Title */}
-//                     <Box sx={styles.cardTitleRow}>
-//                       <Typography sx={styles.cardTitle}>{card.title}</Typography>
-//                       <LockIcon size={16} />
-//                     </Box>
-
-//                     {/* Subtitle */}
-//                     <Typography sx={styles.cardSubtitle}>
-//                       {card.subtitle}
-//                     </Typography>
-
-//                     {/* Premium Icon */}
-//                     {card.premium && (
-//                       <Box sx={styles.premiumContainer}>
-//                         <Box sx={styles.premiumIconBox}>
-//                           <LockIcon size={32} style={{ fill: "#6B6B6B" }} />
-//                         </Box>
-//                         <Typography sx={styles.premiumText}>Premium</Typography>
-//                       </Box>
-//                     )}
-//                   </CardContent>
-
-//                   {/* Button */}
-//                   <Button
-//                     fullWidth
-//                     variant="contained"
-//                     disabled={card.buttonColor === "#BDBDBD"}
-//                     sx={{
-//                       ...styles.cardButton,
-//                       backgroundColor: card.buttonColor,
-//                       "&:hover": {
-//                         backgroundColor:
-//                           card.buttonColor === "#BDBDBD"
-//                             ? "#BDBDBD"
-//                             : "#1565c0",
-//                       },
-//                     }}
-//                   >
-//                     {card.buttonText}
-//                   </Button>
-//                 </Card>
-//               </motion.div>
-//             ))}
-//           </AnimatePresence>
-//         </motion.div>
-//       </Box>
-//     </>
-//   );
-// };
-
-// export default Dashboard;
-
-// added click animation
-
-// import { Box, Typography, Card, CardContent, Button } from "@mui/material";
-// import Layout from "../components/layout";
-// import { LockIcon } from "../assets/icons";
-// import styles from "../css/dashboard.styles";
-// import { motion, AnimatePresence } from "framer-motion";
-// import withLoader from "../components/withLoader";
-
-// const containerVariants = {
-//   hidden: { opacity: 0 },
-//   show: {
-//     opacity: 1,
-//     transition: { staggerChildren: 0.20 },
-//   },
-// };
-
-// const cardVariants = {
-//   hidden: { opacity: 0, scale: 0.9, y: 20 },
-//   show: {
-//     opacity: 1,
-//     scale: 1,
-//     y: 0,
-//     transition: { duration: 0.3, ease: "easeOut" },
-//     // transition: { type: "spring", stiffness: 600, damping: 22 }
-//   },
-//   exit: { opacity: 0, scale: 0.9, y: 20 },
-// };
-
-// const Dashboard = () => {
-
-//   const cards = [
-//     {
-//       title: "Net Promoter Score (NPS)",
-//       subtitle: "Measure Customer Loyalty and Satisfaction",
-//       premium: true,
-//       buttonText: "Activate Free Trial",
-//       buttonVariant: "contained",
-//       buttonColor: "#2563EB",
-//     },
-//     {
-//       title: "Customer Satisfaction (CSAT)",
-//       subtitle: "Measure Customer Loyalty and Satisfaction",
-//       premium: true,
-//       buttonText: "Coming Soon",
-//       buttonVariant: "contained",
-//       buttonColor: "#C0C0C0",
-//     },
-//     {
-//       title: "Customer Effort Score (CES)",
-//       subtitle: "Measure Customer Loyalty and Satisfaction",
-//       premium: true,
-//       buttonText: "Coming Soon",
-//       buttonVariant: "contained",
-//       buttonColor: "#C0C0C0",
-//     },
-//   ];
-
-//   return (
-//     <>
-//       <Layout />
-//       <Box sx={styles.mainContainer}>
-//         <Typography sx={styles.heading}>
-//           What do you want to measure today?
-//         </Typography>
-
-//         <motion.div
-//           variants={containerVariants}
-//           initial="hidden"
-//           animate="show"
-//           exit="hidden"
-//           style={{
-//             display: "flex",
-//             flexWrap: "wrap",
-//             gap: "34px",
-//             justifyContent: "inherit",
-//           }}
-//         >
-//           <AnimatePresence>
-//             {cards.map((card) => (
-//               <motion.div
-//                 key={card.title}
-//                 variants={cardVariants}
-//                 layout
-//                 whileHover={{
-//                   scale: 1.03,
-//                   boxShadow: "0px 12px 18px rgba(0, 0, 0, 0.2)",
-//                   transition: { duration: 0.2 },
-//                 }}
-//                 whileTap={{
-//                   scale: 0.97, // small shrink on click
-//                   transition: { duration: 0.1 },
-//                 }}
-//                 style={{ display: "flex" }}
-//               >
-//                 <Card sx={styles.card}>
-//                   <CardContent sx={styles.cardContent}>
-//                     {/* Title */}
-//                     <Box sx={styles.cardTitleRow}>
-//                       <Typography sx={styles.cardTitle}>{card.title}</Typography>
-//                       <LockIcon size={16} />
-//                     </Box>
-
-//                     {/* Subtitle */}
-//                     <Typography sx={styles.cardSubtitle}>
-//                       {card.subtitle}
-//                     </Typography>
-
-//                     {/* Premium Icon */}
-//                     {card.premium && (
-//                       <Box sx={styles.premiumContainer}>
-//                         <Box sx={styles.premiumIconBox}>
-//                           <LockIcon size={32} style={{ fill: "#6B6B6B" }} />
-//                         </Box>
-//                         <Typography sx={styles.premiumText}>Premium</Typography>
-//                       </Box>
-//                     )}
-//                   </CardContent>
-
-//                   {/* Button */}
-//                   <Button
-//                     fullWidth
-//                     variant="contained"
-//                     disabled={card.buttonColor === "#BDBDBD"}
-//                     sx={{
-//                       ...styles.cardButton,
-//                       backgroundColor: card.buttonColor,
-//                       "&:hover": {
-//                         backgroundColor:
-//                           card.buttonColor === "#BDBDBD"
-//                             // ? "#BDBDBD"
-//                             // : "#2563EB",
-//                       },
-//                     }}
-//                   >
-//                     {card.buttonText}
-//                   </Button>
-//                 </Card>
-//               </motion.div>
-//             ))}
-//           </AnimatePresence>
-//         </motion.div>
-//       </Box>
-//     </>
-//   );
-// };
-
-// const DashboardWithLoader = withLoader(Dashboard);
-// export default DashboardWithLoader
-
-// import React, { useEffect, useState } from "react";
-// import { Box, Typography, Card, CardContent, Button } from "@mui/material";
-// import Layout from "../components/layout";
-// import { LockIcon } from "../assets/icons";
-// import styles from "../css/dashboard.styles";
-// import { motion, AnimatePresence } from "framer-motion";
-// import withLoader from "../components/withLoader";
-// import api from "../services/api";
-
-// const containerVariants = {
-//   hidden: { opacity: 0 },
-//   show: {
-//     opacity: 1,
-//     transition: { staggerChildren: 0.2 },
-//   },
-// };
-
-// const cardVariants = {
-//   hidden: { opacity: 0, scale: 0.9, y: 20 },
-//   show: {
-//     opacity: 1,
-//     scale: 1,
-//     y: 0,
-//     transition: { duration: 0.3, ease: "easeOut" },
-//   },
-//   exit: { opacity: 0, scale: 0.9, y: 20 },
-// };
-
-// const Dashboard = () => {
-//   const [apps, setApps] = useState([]);
-
-//   useEffect(() => {
-//     const fetchStatus = async () => {
-//       try {
-//         const { data } = await api.get("/api/app-subscription-status");
-//         setApps(data);
-//         console.log("Fetched app status:", data);
-//       } catch (err) {
-//         console.error("Error fetching app status:", err);
-//       }
-//     };
-
-//     fetchStatus();
-//   }, []);
-
-//   // Map backend app_name -> card details
-//   const cardMeta = {
-//     NPS: {
-//       title: "Net Promoter Score (NPS)",
-//       subtitle: "Measure Customer Loyalty and Satisfaction",
-//     },
-//     CSAT: {
-//       title: "Customer Satisfaction (CSAT)",
-//       subtitle: "Measure Customer Loyalty and Satisfaction",
-//     },
-//     CES: {
-//       title: "Customer Effort Score (CES)",
-//       subtitle: "Measure Customer Loyalty and Satisfaction",
-//     },
-//   };
-
-//   // Helper: decide CTA button text & color
-//   const getCTA = (status, days_left) => {
-//     if (status === "subscribed") {
-//       if (days_left <= 5) {
-//         return { text: "Renew Subscription", color: "#F00" }; // red warn
-//       }
-//       return { text: `Subscribed (${days_left} days left)`, color: "#0D9488" }; // green
-//     }
-//     if (status === "trial") {
-//       if (days_left <= 5) {
-//         return { text: "Subscribe Now", color: "#2563EB" };
-//       }
-//       return { text: `Trial (${days_left} days left)`, color: "#2563EB" };
-//     }
-//     return { text: "Activate free trial", color: "#2563EB" }; // expired case
-//   };
-
-//   return (
-//     <>
-//       <Layout />
-//       <Box sx={styles.mainContainer}>
-//         <Typography sx={styles.heading}>
-//           What do you want to measure today?
-//         </Typography>
-
-//         <motion.div
-//           variants={containerVariants}
-//           initial="hidden"
-//           animate="show"
-//           exit="hidden"
-//           style={{
-//             display: "flex",
-//             flexWrap: "wrap",
-//             gap: "34px",
-//             justifyContent: "inherit",
-//           }}
-//         >
-//           <AnimatePresence>
-//             {apps.map((app) => {
-//               const meta = cardMeta[app.app_name] || {};
-//               const { text, color } = getCTA(app.status, app.days_left);
-
-//               return (
-//                 <motion.div
-//                   key={app.app_id}
-//                   variants={cardVariants}
-//                   layout
-//                   whileHover={{
-//                     scale: 1.03,
-//                     boxShadow: "0px 12px 18px rgba(0, 0, 0, 0.2)",
-//                     transition: { duration: 0.2 },
-//                   }}
-//                   whileTap={{
-//                     scale: 0.97,
-//                     transition: { duration: 0.1 },
-//                   }}
-//                   style={{ display: "flex" }}
-//                 >
-//                   <Card sx={styles.card}>
-//                     <CardContent sx={styles.cardContent}>
-//                       {/* Title */}
-//                       <Box sx={styles.cardTitleRow}>
-//                         <Typography sx={styles.cardTitle}>
-//                           {meta.title}
-//                         </Typography>
-//                         <LockIcon size={16} />
-//                       </Box>
-
-//                       {/* Subtitle */}
-//                       <Typography sx={styles.cardSubtitle}>
-//                         {meta.subtitle}
-//                       </Typography>
-
-//                       {/* Premium Icon */}
-//                       <Box sx={styles.premiumContainer}>
-//                         <Box sx={styles.premiumIconBox}>
-//                           <LockIcon size={32} style={{ fill: "#6B6B6B" }} />
-//                         </Box>
-//                         <Typography sx={styles.premiumText}>
-//                           {app.status === "subscribed"
-//                             ? "Active"
-//                             : app.status === "trial"
-//                             ? "Trial"
-//                             : "Expired"}
-//                         </Typography>
-//                       </Box>
-//                     </CardContent>
-
-//                     {/* Button */}
-//                     <Button
-//                       fullWidth
-//                       variant="contained"
-//                       sx={{
-//                         ...styles.cardButton,
-//                         backgroundColor: color,
-//                         "&:hover": {
-//                           backgroundColor: color,
-//                         },
-//                       }}
-//                     >
-//                       {text}
-//                     </Button>
-//                   </Card>
-//                 </motion.div>
-//               );
-//             })}
-//           </AnimatePresence>
-//         </motion.div>
-//       </Box>
-//     </>
-//   );
-// };
-
-// const DashboardWithLoader = withLoader(Dashboard);
-// export default DashboardWithLoader;
-
-
-import React, { useEffect, useState } from "react";
-import { Box, Typography, Card, CardContent, Button } from "@mui/material";
+import { useEffect, useState } from "react";
+import {
+  Box,
+  Typography,
+  Card,
+  CardContent,
+  Button,
+  Modal,
+  Link,
+  Grid,
+} from "@mui/material";
 import Layout from "../components/layout";
-import { LockIcon } from "../assets/icons";
+import { Eclipse, LockIcon, UnlockIcon, Warning } from "../assets/icons";
 import styles from "../css/dashboard.styles";
 import { motion, AnimatePresence } from "framer-motion";
+import { useLocation, useNavigate } from "react-router-dom";
 import withLoader from "../components/withLoader";
-import api from "../services/api";
+import authService from "../services/authServices";
+import api, { setAuthToken } from "../services/api";
+import SuccessCheck from "../components/successCheck";
 
 const containerVariants = {
   hidden: { opacity: 0 },
-  show: {
-    opacity: 1,
-    transition: { staggerChildren: 0.2 },
-  },
-};
-
-const cardVariants = {
-  hidden: { opacity: 0, scale: 0.9, y: 20 },
-  show: {
-    opacity: 1,
-    scale: 1,
-    y: 0,
-    transition: { duration: 0.3, ease: "easeOut" },
-  },
-  exit: { opacity: 0, scale: 0.9, y: 20 },
+  show: { opacity: 1, transition: { staggerChildren: 0.2 } },
 };
 
 const Dashboard = () => {
+  const navigate = useNavigate();
+  const location = useLocation();
+
   const [apps, setApps] = useState([]);
+  const [confirmOpen, setConfirmOpen] = useState(false);
+  const [selectedApp, setSelectedApp] = useState(null);
+  const [successModalOpen, setsuccessModalOpen] = useState(false);
+
+
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const accessToken = params.get("accessToken");
+
+    if (accessToken) {
+      localStorage.setItem("accessToken", accessToken);
+
+      setAuthToken(accessToken);
+
+      // remove query params from URL
+      navigate("/dashboard", { replace: true });
+    }
+  }, [location, navigate]);
 
   useEffect(() => {
     const fetchStatus = async () => {
       try {
-        const { data } = await api.get("/api/app-subscription-status");
+        const { data } = await authService.overallStatus();
         setApps(data);
+        console.log("Fetched app status:", data);
       } catch (err) {
         console.error("Error fetching app status:", err);
       }
     };
-
     fetchStatus();
   }, []);
 
-  // Meta data for each app
+  const activateTrial = async (app_id) => {
+    try {
+      const { data } = await api.post("/api/start-trial", { app_id });
+      console.log("Trial started:", data);
+
+      // Refresh status after trial activation
+      const { data: refreshed } = await authService.overallStatus();
+      setApps(refreshed);
+      console.log("Refreshed app status:", refreshed);
+    } catch (err) {
+      if (err.response) {
+        console.error("Error starting trial:", err.response.data.message);
+      } else {
+        console.error("Error starting trial:", err.message);
+      }
+    }
+  };
+
+  const subscribe = (app_id) => {
+    navigate(`/billing/${app_id}`);
+  };
+
+  // App meta
   const cardMeta = {
     NPS: {
+      app_id: 1,
       title: "Net Promoter Score (NPS)",
       subtitle: "Measure Customer Loyalty and Satisfaction",
     },
     CSAT: {
+      app_id: 2,
       title: "Customer Satisfaction (CSAT)",
       subtitle: "Measure Customer Loyalty and Satisfaction",
     },
     CES: {
+      app_id: 3,
       title: "Customer Effort Score (CES)",
       subtitle: "Measure Customer Loyalty and Satisfaction",
     },
   };
 
-  // Decide card UI based on status + days_left
   const renderCardContent = (app) => {
-    const { status, days_left, app_name } = app;
-    let buttonText = "";
-    let buttonColor = "#2563EB"; // default blue
+    const { status, days_left } = app;
+    let topText = "";
     let infoText = "";
-    let infoColor = "#6B7280"; // default grey
+    let buttonText = "";
+    let buttonColor = "#2563EB";
+    let extraLink = null;
+    let centreicon = null;
+    let cardVariant = "default";
+    let buttonlink = null;
 
-    if (status === "trial") {
-      if (days_left > 5) {
-        infoText = `${days_left} Days Left`;
-        buttonText = "Click to Open";
-        buttonColor = "#2563EB";
-      } else {
-        infoText = `${days_left} Days Left`;
+    switch (status) {
+      case "new_user":
+        cardVariant = "Borderless";
+        infoText = "Premium";
+        buttonText = "Activate Free Trial";
+        centreicon = <LockIcon size={32} />;
+        buttonlink = () => {
+          setSelectedApp(app.app_id);
+          setConfirmOpen(true);
+        };
+        break;
+
+      case "trial_active":
+        cardVariant = "Bordered";
+        topText = "You are on Free Trial!";
+        infoText = "Days Left";
+        buttonText = `Click to open ${app.app_name}`;
+        centreicon = (
+          <Typography sx={{ fontSize: "24px", fontWeight: 600 }}>
+            {days_left}
+          </Typography>
+        );
+        if (days_left <= 5) {
+          extraLink = (
+            <Link
+              component="button"
+              onClick={() => subscribe(app.app_id)}
+              sx={{
+                mt: 1,
+                fontSize: "15px",
+                color: "#0D9488",
+                fontWeight: 400,
+              }}
+            >
+              Click to upgrade now
+            </Link>
+          );
+        }
+        break;
+
+      case "trial_expired":
+        cardVariant = "Bordered";
+        infoText = (
+          <>
+            <Typography
+              sx={{ display: "flex", flexDirection: "column", gap: "10px" }}
+            >
+              <Box>{`Your ${app.app_name} Trial `}</Box>
+              <Box>
+                <span
+                  style={{
+                    color: "#FF0000",
+                    fontSize: "32px",
+                    fontWeight: 700,
+                  }}
+                >
+                  Expired!
+                </span>
+              </Box>
+              <Box>Subscribe to continue </Box>
+            </Typography>
+          </>
+        );
         buttonText = "Subscribe Now";
-        buttonColor = "#F97316"; // orange for urgency
-      }
-    } else if (status === "subscribed") {
-      if (days_left > 5) {
-        infoText = `Subscribed - ${days_left} Days Left`;
-        buttonText = "Click to Open";
-        buttonColor = "#22C55E"; // green
-      } else {
-        infoText = `Subscription Ending - ${days_left} Days`;
+        centreicon = <LockIcon size={32} />;
+        buttonlink = () => subscribe(app.app_id);
+
+        break;
+
+      case "subscribed":
+        topText = "You are a Premium User!";
+        cardVariant = "Bordered";
+        infoText = "Days Left";
+        buttonText = `Click to open ${app.app_name}`;
+        centreicon = (
+          <Typography sx={{ fontSize: "24px", fontWeight: 600 }}>
+            {days_left}
+          </Typography>
+        );
+        if (days_left <= 5) {
+          extraLink = (
+            <Link
+              component="button"
+              onClick={() => subscribe(app.app_id)}
+              sx={{
+                mt: 1,
+                fontSize: "15px",
+                color: "#0D9488",
+                fontWeight: 500,
+              }}
+            >
+              Click to upgrade now
+            </Link>
+          );
+        }
+        break;
+
+      case "subscription_expired":
+        cardVariant = "Bordered";
+        infoText = (
+          <>
+            <Box sx={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+              <Typography>Your subscription </Typography>
+              <Typography>
+                <span
+                  style={{
+                    color: "#FF0000",
+                    fontSize: "32px",
+                    fontWeight: 700,
+                  }}
+                >
+                  {" "}
+                  Expired!{" "}
+                </span>
+              </Typography>
+              <Typography>Subscribe to continue </Typography>
+            </Box>
+          </>
+        );
         buttonText = "Renew Subscription";
-        buttonColor = "#F97316";
-      }
-    } else {
-      // expired
-      infoText = `${app_name} Trial Expired!`;
-      infoColor = "#DC2626"; // red
-      buttonText = "Subscribe to Continue";
-      buttonColor = "#2563EB";
+        centreicon = <LockIcon size={32} />;
+        buttonlink = () => subscribe(app.app_id);
+        break;
+
+      default:
+        cardVariant = "Borderless";
+        infoText = "Premium";
+        buttonText = "Coming soon";
+        centreicon = <LockIcon size={32} />;
     }
 
-    return { buttonText, buttonColor, infoText, infoColor };
+    return {
+      cardVariant,
+      topText,
+      infoText,
+      buttonText,
+      buttonColor,
+      extraLink,
+      centreicon,
+      buttonlink,
+    };
   };
 
   return (
@@ -801,92 +268,240 @@ const Dashboard = () => {
           variants={containerVariants}
           initial="hidden"
           animate="show"
-          exit="hidden"
-          style={{
-            display: "flex",
-            flexWrap: "wrap",
-            gap: "34px",
-            justifyContent: "inherit",
-          }}
+          exit="exit"
+          style={styles.cardsWrapper}
         >
           <AnimatePresence>
             {apps.map((app) => {
               const meta = cardMeta[app.app_name] || {};
-              const { buttonText, buttonColor, infoText, infoColor } =
-                renderCardContent(app);
+              const {
+                cardVariant,
+                topText,
+                infoText,
+                buttonText,
+                extraLink,
+                centreicon,
+                buttonlink,
+              } = renderCardContent(app);
 
               return (
+                <Grid item xs={12} sm={6} md={4}>
                 <motion.div
                   key={app.app_id}
-                  variants={cardVariants}
                   layout
-                  whileHover={{
-                    scale: 1.03,
-                    boxShadow: "0px 12px 18px rgba(0, 0, 0, 0.2)",
-                    transition: { duration: 0.2 },
-                  }}
-                  whileTap={{
-                    scale: 0.97,
-                    transition: { duration: 0.1 },
-                  }}
-                  style={{ display: "flex" }}
+                  variants={cardVariant}
+                  initial={{ opacity: 0, y: 30 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -30 }}
+                  transition={{ duration: 0.4, ease: "easeInOut" }}
+                  whileHover={{ scale: 1.03, duration: 0.2 }}
+                  whileTap={{ scale: 0.97, duration: 0.1 }}
                 >
-                  <Card sx={styles.card}>
-                    <CardContent sx={styles.cardContent}>
+                  <Card
+                    sx={{
+                      ...styles.card,
+                      height: cardVariant === "Borderless" ? "258px" : "auto",
+                    }}
+                  >
+                    <CardContent
+                      sx={{
+                        ...styles.cardContent,
+                        height: cardVariant === "Borderless" ? "206px" : "auto",
+                      }}
+                    >
                       {/* Title */}
                       <Box sx={styles.cardTitleRow}>
                         <Typography sx={styles.cardTitle}>
                           {meta.title}
                         </Typography>
-                        <LockIcon size={16} />
+                        {infoText === "Premium" ||
+                        infoText === "Trial Expired" ||
+                        infoText === "Subscription Expired" ? (
+                          <LockIcon size={16} />
+                        ) : (
+                          <UnlockIcon size={16} />
+                        )}
                       </Box>
 
                       {/* Subtitle */}
-                      <Typography sx={styles.cardSubtitle}>
+                      <Typography
+                        sx={{
+                          ...styles.cardSubtitle,
+                          ...(cardVariant === "Borderless" && { mb: "16px" }),
+                        }}
+                      >
                         {meta.subtitle}
                       </Typography>
 
-                      {/* Status info */}
-                      <Box sx={{ mt: 2 }}>
-                        <Typography
-                          sx={{
-                            fontSize: "14px",
-                            fontWeight: 600,
-                            color: infoColor,
-                            display: "flex",
-                            alignItems: "center",
-                            justifyContent: 'center'
-                          }}
-                        >
-                          {infoText}
-                        </Typography>
+                      {/* Card body */}
+                      <Box
+                        sx={{
+                          ...styles.cardBody,
+                          ...(cardVariant === "Bordered" && {
+                            borderRadius: "6px",
+                            height: "208px",
+                            border: "1px solid #E9E9E9",
+                          }),
+                          ...(cardVariant === "Borderless" && {
+                            height: "208px",
+                            border: "0px solid #E9E9E9",
+                          }),
+                        }}
+                      >
+                        {topText && (
+                          <Typography sx={styles.topText}>{topText}</Typography>
+                        )}
+                        <Box sx={styles.premiumIconBox}>{centreicon}</Box>
+
+                        {/* Info (Days left / Expired) */}
+                        <Box sx={{ textAlign: "center" }}>
+                          <Typography
+                            sx={{
+                              fontSize: "14px",
+                              fontWeight: 400,
+                            }}
+                          >
+                            {infoText}
+                          </Typography>
+                          {extraLink}
+                        </Box>
                       </Box>
                     </CardContent>
 
-                    {/* Button */}
+                    {/* Main Button */}
                     <Button
+                      onClick={buttonlink}
                       fullWidth
                       variant="contained"
                       sx={{
                         ...styles.cardButton,
-                        backgroundColor: buttonColor,
-                        "&:hover": {
-                          backgroundColor: buttonColor,
-                        },
+                        ...(cardVariant === "Borderless" && { mt: "8px" }),
                       }}
                     >
                       {buttonText}
                     </Button>
                   </Card>
                 </motion.div>
+                </Grid>
               );
             })}
           </AnimatePresence>
         </motion.div>
       </Box>
+      <Modal
+        open={confirmOpen}
+        onClose={() => setConfirmOpen(false)}
+        sx={{
+          "& .MuiBackdrop-root": {
+            backdropFilter: "blur(7px)",
+          },
+        }}
+      >
+        <Box
+          sx={{
+            position: "absolute",
+            top: "40%",
+            left: "50%",
+            transform: "translate(-50%, -50%)",
+            bgcolor: "background.paper",
+            boxShadow: 24,
+            p: "40px",
+            borderRadius: 2,
+            width: 400,
+            textAlign: "center",
+          }}
+        >
+          <div className="icon-A warning" style={{ marginTop: "30px" }}>
+            <div className="eclipse">
+              <Eclipse fill="#FEF9C3" size={80} />
+            </div>
+            <div className="warning-icon">
+              <Warning />
+            </div>
+          </div>
+          <h2 style={{ marginTop: "18px" }} className="modal-title">
+            Activate Free Trail?
+          </h2>
+          <p className="modal-message" style={{ fontSize: "19px" }}>
+            Are you sure you want to activate your 30-day free trial?
+          </p>
+          <Box
+            sx={{
+              display: "flex",
+              gap: 2,
+              justifyContent: "center",
+              marginTop: "40px",
+            }}
+          >
+            <Button
+              variant="outlined"
+              onClick={() => setConfirmOpen(false)}
+              sx={{ width: "120px" }}
+            >
+              Cancel
+            </Button>
+            <Button
+              variant="contained"
+              color="secondary"
+              sx={{ width: "120px", height: "40px" }}
+              onClick={() => {
+                if (selectedApp) activateTrial(selectedApp);
+                setConfirmOpen(false);
+                setsuccessModalOpen(true);
+              }}
+            >
+              Confirm
+            </Button>
+          </Box>
+        </Box>
+      </Modal>
+      {/* ✅ Separate Success Modal */}
+      <Modal
+        open={successModalOpen}
+        onClose={() => setsuccessModalOpen(false)}
+        sx={{
+          "& .MuiBackdrop-root": {
+            backdropFilter: "blur(7px)",
+          },
+        }}
+      >
+        <Box
+          sx={{
+            position: "absolute",
+            top: "40%",
+            left: "50%",
+            transform: "translate(-50%, -50%)",
+            bgcolor: "background.paper",
+            boxShadow: 24,
+            p: "40px",
+            borderRadius: 2,
+            width: 400,
+            textAlign: "center",
+          }}
+        >
+          <SuccessCheck size={80} />
+          <h2 style={{ marginTop: "18px" }} className="modal-title">
+            Success!
+          </h2>
+          <p className="modal-message" style={{ fontSize: "19px" }}>
+            Your 30 days free trial activated
+          </p>
+
+          <Button
+            onClick={() => setsuccessModalOpen(false)}
+            variant="contained"
+            color="secondary"
+            sx={{ mt: 3, width: "308px", height: "38px" }}
+          >
+            Get Started
+          </Button>
+        </Box>
+      </Modal>
     </>
   );
 };
 
 const DashboardWithLoader = withLoader(Dashboard);
 export default DashboardWithLoader;
+
+// export default Dashboard;

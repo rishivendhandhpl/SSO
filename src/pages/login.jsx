@@ -105,7 +105,7 @@ const Login = () => {
   };
 
   const handleGoogleLogin = () => {
-  window.location.href = `${import.meta.env.VITE_API_BASE_URL}auth/google`;
+    window.location.href = `${import.meta.env.VITE_API_BASE_URL}auth/google`;
   };
 
   const handleClickShowPassword = () => setShowPassword((show) => !show);
@@ -153,7 +153,7 @@ const Login = () => {
             </Box>
           </Box>
 
-          <Box className="login-input-wrapper">
+          <Box className="login-input-wrapper" sx={{ mb: "0px" }}>
             <Box className="login-input-fields">
               <FormControl size="small" error={!!errors.password}>
                 <InputLabel>Password *</InputLabel>
@@ -181,6 +181,35 @@ const Login = () => {
               </FormControl>
             </Box>
           </Box>
+          <Box
+            sx={{
+              display: "flex",
+              justifyContent: "center",
+              mt: "2px",
+              mb: "12px",
+              ml: "200px",
+            }}
+          >
+            <Link
+              href="/forgot-password"
+              underline="hover"
+              sx={{ fontSize: "12px", color: "#2563EB", cursor: "pointer" }}
+            >
+              Forgot password?
+            </Link>
+          </Box>
+          {errors.form && (
+            <Typography
+              sx={{
+                color: "red",
+                fontSize: "14px",
+                textAlign: "center",
+                mb: 1,
+              }}
+            >
+              {errors.form}
+            </Typography>
+          )}
 
           {/* Action Buttons */}
           <Box className="signup-button-group">
@@ -216,7 +245,7 @@ const Login = () => {
             <Button
               variant="outlined"
               className="google-button"
-              startIcon={<GoogleIcon />}
+              startIcon={<GoogleIcon/>}
               onClick={handleGoogleLogin}
             >
               Login in with Google

@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom"; // For navigation
+import { useLocation, useNavigate } from "react-router-dom"; // For navigation
 import {
   Drawer,
   List,
@@ -23,7 +23,8 @@ const drawerWidth = 240;
 
 export default function Sidebar() {
   const navigate = useNavigate();
-    const logout = useLogout();
+  const location = useLocation();
+  const logout = useLogout();
 
   const menuItems = [
     { text: "Home", icon: <HomeIcon />, path: "/dashboard" },
@@ -125,19 +126,28 @@ export default function Sidebar() {
             <ListItem key={item.text} disablePadding>
               <ListItemButton
                 onClick={() => navigate(item.path)}
+                selected={location.pathname.startsWith(item.path)}
                 sx={{
-                  mx: 1, // Outer margin
+                  mx: 1,
                   borderRadius: "6px",
-                  "&:hover": {
-                    backgroundColor: "#2563EB",
-                  },
+                  transition: "transform 0.2s ease-in-out",
                   "&.Mui-selected": {
                     backgroundColor: "#2563EB",
+                    "&:hover": {
+                      backgroundColor: "#2563EB", // keep active same on hover
+                      transform: "scale(1)", // no zoom for active
+                    },
+                  },
+                  "&:hover": {
+                    transform: "scale(1.03)", // zoom in on hover (non-active)
                   },
                 }}
               >
                 <ListItemIcon sx={{ color: "#fff" }}>{item.icon}</ListItemIcon>
-                <ListItemText sx={{marginLeft:-1, marginBottom:'8px'}} primary={item.text} />
+                <ListItemText
+                  sx={{ marginLeft: -1, marginBottom: "8px" }}
+                  primary={item.text}
+                />
               </ListItemButton>
             </ListItem>
           ))}

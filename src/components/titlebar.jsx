@@ -1,5 +1,4 @@
-// components/TitleBar.jsx
-import React, { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Box,
   Typography,
@@ -10,20 +9,52 @@ import {
   ListItemIcon,
   Divider,
 } from "@mui/material";
-import ArrowDropDownIcon from "@mui/icons-material/ArrowDropDown";
-import { Logout, Person, Settings } from "@mui/icons-material";
+import { Logout, Person } from "@mui/icons-material";
 import KeyIcon from "@mui/icons-material/Key";
+import { useNavigate } from "react-router-dom";
+import api from "../services/api";
+import { jwtDecode } from "jwt-decode";
+import { Dropdown } from "../assets/icons";
+import useLogout from "./logout";
+import ChangePassword from "./changePassword";
 
 const TitleBar = () => {
   const [anchorEl, setAnchorEl] = useState(null);
   const open = Boolean(anchorEl);
+  const navigate = useNavigate();
+  const [tenantName, setTenantName] = useState(null);
+
+  // Modal states
+  const [openModal, setOpenModal] = useState(false);
+
+  const handleLogout = useLogout();
+  const token = localStorage.getItem("accessToken");
+
+  useEffect(() => {
+    const fetchTenant = async () => {
+      try {
+        if (!token) return;
+        const { tenant_id } = jwtDecode(token);
+        const response = await api.get(`/api/tenantbyid/${tenant_id}`);
+        setTenantName(response.data.tenant.tenant_name);
+      } catch (error) {
+        console.error("Error fetching tenant details:", error);
+      }
+    };
+    fetchTenant();
+  }, [token]);
 
   const handleClick = (event) => setAnchorEl(event.currentTarget);
   const handleClose = () => setAnchorEl(null);
+  const handleChangePassword = () => {
+    setOpenModal(true);
+    handleClose();
+  };
 
   return (
     <Box
       sx={{
+        position: "relative",
         display: "flex",
         height: "80px",
         alignItems: "center",
@@ -44,34 +75,50 @@ const TitleBar = () => {
       </Box>
 
       {/* Tenant Name Dropdown */}
-      <Box sx={{ width: "232px", marginRight: "12px" }}>
+      <Box
+        sx={{
+          width: "232px",
+          marginRight: "12px",
+          display: "flex",
+          justifyContent: "center",
+          border: "1px solid rgba(0, 0, 0, 0.10)",
+          borderRadius:"6px"
+        }}
+      >
         <IconButton
           onClick={handleClick}
           sx={{
             display: "flex",
             alignItems: "center",
+            justifyContent: "space-between",
             width: "232px",
             height: "56px",
-            gap: 2,
-            p: 0,
+            p: "15px",
             borderRadius: 2,
-            "&:hover": {
-              backgroundColor: "action.hover",
-            },
+            "&:hover": { backgroundColor: "action.hover" },
           }}
         >
-          <Avatar sx={{ width: 32, height: 32 }} />
-          <Typography
-            sx={{
-              fontWeight: 400,
-              fontSize: 16,
-              letterSpacing: "0.48px",
-              color: "text.primary",
-            }}
-          >
-            Tenant Name
-          </Typography>
-          <ArrowDropDownIcon fontSize="medium" color="primary" />
+          <Box sx={{ display: "flex", alignItems: "center", gap: "18px" }}>
+            <Avatar
+              sx={{
+                width: "38px",
+                height: "38px",
+                color: "#000000",
+                backgroundColor: "#DBF0F9",
+              }}
+            />
+            <Typography
+              sx={{
+                fontWeight: 400,
+                fontSize: 16,
+                letterSpacing: "0.48px",
+                color: "text.primary",
+              }}
+            >
+              {tenantName || "Tenant"}
+            </Typography>
+          </Box>
+          <Dropdown />
         </IconButton>
         <Menu
           anchorEl={anchorEl}
@@ -83,22 +130,21 @@ const TitleBar = () => {
           transformOrigin={{ horizontal: "right", vertical: "top" }}
           anchorOrigin={{ horizontal: "right", vertical: "bottom" }}
         >
-          <MenuItem onClick={handleClose}>
+          <MenuItem onClick={() => navigate("/MyProfile")}>
             <ListItemIcon>
               <Person fontSize="small" color="primary" />
             </ListItemIcon>
             My Profile
           </MenuItem>
           <Divider />
-
-          <MenuItem onClick={handleClose}>
+          <MenuItem onClick={handleChangePassword}>
             <ListItemIcon>
               <KeyIcon fontSize="small" color="primary" />
             </ListItemIcon>
             Change Password
           </MenuItem>
           <Divider />
-          <MenuItem onClick={handleClose} sx={{ color: "error.main" }}>
+          <MenuItem onClick={handleLogout} sx={{ color: "error.main" }}>
             <ListItemIcon>
               <Logout fontSize="small" color="error" />
             </ListItemIcon>
@@ -106,6 +152,10 @@ const TitleBar = () => {
           </MenuItem>
         </Menu>
       </Box>
+
+      {/* Change Password Modal */}
+
+      <ChangePassword open={openModal} onClose={() => setOpenModal(false)} />
     </Box>
   );
 };
